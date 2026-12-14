@@ -8,7 +8,10 @@ services:
       - no-new-privileges:true
     environment:
       PORT: "3000"
-      # Behind a reverse proxy, also set TRUST_PROXY: "true" so clients are told apart.
       RATE_LIMIT_PER_MINUTE: "120"
+      # The rate limit keys on the socket address. Behind a reverse proxy every request
+      # looks like it comes from the proxy, so set this to key on the rightmost
+      # X-Forwarded-For entry instead. Only enable it behind a proxy that sets the header.
+      # TRUST_PROXY: "true"
     ports:
       - "3000:3000"
