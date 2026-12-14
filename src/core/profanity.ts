@@ -31,9 +31,12 @@ const WORDS = [
   'prick',
   'cock',
   'cunt',
+  'dumbass',
+  'jackass',
+  'motherfucker',
 ];
 
-const PATTERN = new RegExp(`\\b(?:${WORDS.join('|')})\\b`, 'i');
+const PATTERN = new RegExp(`\\b(?:${WORDS.join('|')})(?:s|es|ed|ing|ted|ting)?\\b`, 'i');
 
 export function containsProfanity(text: string): boolean {
   return PATTERN.test(text);

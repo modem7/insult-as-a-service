@@ -14,4 +14,6 @@ services:
       # X-Forwarded-For entry instead. Only enable it behind a proxy that sets the header.
       # TRUST_PROXY: "true"
     ports:
+      # With TRUST_PROXY, publish only to the proxy: use "127.0.0.1:3000:3000" so clients
+      # cannot reach the port directly and forge X-Forwarded-For.
       - "3000:3000"

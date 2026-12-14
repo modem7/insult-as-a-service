@@ -23,7 +23,7 @@ Query parameters for the three insult endpoints:
 
 - `type` (case-insensitive): one of `build`, `test`, `lint`, `deploy`, `timeout` or `general`. Anything else falls back to `general`.
 - `spicy`: `true` or `1` to include the sweary ones. Off by default, so mild is safe for work.
-- `seed`: any string up to 128 characters (longer is ignored, giving a random insult), for example a commit SHA. The same seed always returns the same insult, so a re-run of a job repeats itself.
+- `seed`: any string up to 128 characters (longer is ignored, giving a random insult), for example a commit SHA. The same seed returns the same insult (until the pool changes in a new release), so a re-run of a job repeats itself.
 
 Caching: with a `seed` the response is cacheable for a day (`public, max-age=86400`). Without one it is `no-store`, so every call is fresh.
 
@@ -124,6 +124,7 @@ services:
       RATE_LIMIT_PER_MINUTE: "120"
       # TRUST_PROXY: "true"
     ports:
+      # With TRUST_PROXY, use "127.0.0.1:3000:3000" so clients cannot reach the port directly.
       - "3000:3000"
 ```
 
@@ -139,7 +140,7 @@ docker run -d --name insult -p 3000:3000 --read-only ghcr.io/modem7/insult-as-a-
 | `RATE_LIMIT_PER_MINUTE` | `0` (off) | Requests per minute per client; over the limit gets `429` |
 | `TRUST_PROXY` | `false` | See below |
 
-**Behind a reverse proxy, set `TRUST_PROXY=true`.** By default the rate limit keys on the socket address, because `X-Forwarded-For` is trivially spoofed by any client. Behind a proxy every request arrives from the proxy's address, so all clients would share one limit. With `TRUST_PROXY=true` the limit keys on the rightmost `X-Forwarded-For` entry, which is the one your proxy appended. Only enable it when a proxy you control sits in front and sets that header; exposed directly to the internet, it lets clients dodge the limit.
+**Behind a reverse proxy, set `TRUST_PROXY=true`.** By default the rate limit keys on the socket address, because `X-Forwarded-For` is trivially spoofed by any client. Behind a proxy every request arrives from the proxy's address, so all clients would share one limit. With `TRUST_PROXY=true` the limit keys on the rightmost `X-Forwarded-For` entry, which is the one your proxy appended. Only enable it when a proxy you control sits in front and sets that header; exposed directly to the internet, it lets clients dodge the limit. It also assumes a single proxy hop: behind a chain such as a CDN then a reverse proxy, the rightmost entry is the CDN's address, so clients share one limit.
 
 ## Deploying the Worker
 

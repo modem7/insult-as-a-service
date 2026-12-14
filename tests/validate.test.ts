@@ -42,6 +42,17 @@ describe('validateInsults', () => {
     expect(validateInsults([{ ...ok, text: 'This is shit.' }]).length).toBeGreaterThan(0);
     expect(validateInsults([{ ...ok, text: 'This is shit.', spicy: true }])).toEqual([]);
   });
+  it('catches inflected profanity and compounds in mild entries', () => {
+    for (const text of ['Fucks sake.', 'Total dumbass move.', 'Stop bullshitting me.']) {
+      expect(validateInsults([{ ...ok, text }]).length).toBeGreaterThan(0);
+    }
+    expect(validateInsults([{ ...ok, text: 'The assertion class passed.' }])).toEqual([]);
+  });
+  it('rejects whitespace-only text and hidden control characters', () => {
+    expect(validateInsults([{ ...ok, text: '   ' }]).length).toBeGreaterThan(0);
+    expect(validateInsults([{ ...ok, text: 'Bad\u009bescape' }]).length).toBeGreaterThan(0);
+    expect(validateInsults([{ ...ok, text: 'Flip\u202eed' }]).length).toBeGreaterThan(0);
+  });
 });
 
 describe('shortfalls', () => {
