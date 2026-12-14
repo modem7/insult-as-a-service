@@ -1,0 +1,14 @@
+services:
+  insult:
+    image: ghcr.io/modem7/insult-as-a-service:latest
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PORT: "3000"
+      # Behind a reverse proxy, also set TRUST_PROXY: "true" so clients are told apart.
+      RATE_LIMIT_PER_MINUTE: "120"
+    ports:
+      - "3000:3000"
