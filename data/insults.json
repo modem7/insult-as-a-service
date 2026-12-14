@@ -196,5 +196,6 @@
   {"text":"The test passes locally, fails in CI, and generally fucks everyone's afternoon.","types":["test"],"spicy":true},
   {"text":"You deleted the failing test, you cheeky bastard. We saw.","types":["test"],"spicy":true},
   {"text":"You push without running a fucking thing locally, and then act surprised when the tests fail.","types":["test"],"spicy":true},
-  {"text":"That's a bloody awful test, and the code deserved better.","types":["test"],"spicy":true}
+  {"text":"That's a bloody awful test, and the code deserved better.","types":["test"],"spicy":true},
+  {"text":"Another flaky test, another bloody afternoon gone to retries.","types":["test"],"spicy":true}
 ]
