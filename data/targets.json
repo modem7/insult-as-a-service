@@ -1,0 +1,8 @@
+{
+  "build": { "mild": 40, "spicy": 20 },
+  "test": { "mild": 40, "spicy": 20 },
+  "lint": { "mild": 30, "spicy": 15 },
+  "deploy": { "mild": 30, "spicy": 15 },
+  "timeout": { "mild": 25, "spicy": 12 },
+  "general": { "mild": 50, "spicy": 25 }
+}
