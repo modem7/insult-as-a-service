@@ -1,6 +1,6 @@
 # insult-as-a-service
 
-A tiny public API that insults failed CI jobs. Ask for an insult matched to the kind of failure (build, test, lint, deploy, timeout) and drop it into your GitHub, GitLab, Drone or Woodpecker pipeline.
+A tiny public API that insults failed CI jobs. Ask for an insult matched to the kind of failure (build, test, lint, deploy, timeout) and drop it into any CI pipeline: GitHub, GitLab, Drone, Woodpecker, Jenkins and more.
 
 ```console
 $ curl -s "https://insult.example.com/insult/text?type=test"
@@ -110,6 +110,74 @@ steps:
       - event: [push, pull_request, tag]
         status: [failure]
 ```
+
+Forgejo and Gitea Actions use the GitHub Actions syntax, so the first GitHub snippet works unchanged (`GITHUB_SHA` is set there too). The PR-comment one does not, because `gh` only talks to github.com.
+
+Jenkins (declarative pipeline):
+
+```groovy
+pipeline {
+  agent any
+  stages {
+    stage('Test') {
+      steps { sh 'npm test' }
+    }
+  }
+  post {
+    failure {
+      sh 'curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test&seed=$GIT_COMMIT" || true'
+    }
+  }
+}
+```
+
+CircleCI:
+
+```yaml
+steps:
+  - checkout
+  - run: npm test
+  - run:
+      name: Insult
+      when: on_fail
+      command: curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test&seed=${CIRCLE_SHA1}" || true
+```
+
+Bitbucket Pipelines:
+
+```yaml
+pipelines:
+  default:
+    - step:
+        script:
+          - npm test
+        after-script:
+          - |
+            if [ "$BITBUCKET_EXIT_CODE" != "0" ]; then
+              curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test&seed=$BITBUCKET_COMMIT" || true
+            fi
+```
+
+Azure Pipelines:
+
+```yaml
+steps:
+  - script: npm test
+  - script: curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test&seed=$(Build.SourceVersion)" || true
+    displayName: Insult
+    condition: failed()
+```
+
+Travis CI:
+
+```yaml
+script:
+  - npm test
+after_failure:
+  - curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test&seed=$TRAVIS_COMMIT" || true
+```
+
+Anything else (Buildkite, TeamCity, Makefiles, git hooks) can use the plain shell form below. The only requirement is `curl` and a step that runs when the job fails.
 
 Plain shell:
 
