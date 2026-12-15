@@ -1,0 +1,19 @@
+services:
+  insult:
+    image: ghcr.io/modem7/insult-as-a-service:latest
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PORT: "3000"
+      RATE_LIMIT_PER_MINUTE: "120"
+      # The rate limit keys on the socket address. Behind a reverse proxy every request
+      # looks like it comes from the proxy, so set this to key on the rightmost
+      # X-Forwarded-For entry instead. Only enable it behind a proxy that sets the header.
+      # TRUST_PROXY: "true"
+    ports:
+      # With TRUST_PROXY, publish only to the proxy: use "127.0.0.1:3000:3000" so clients
+      # cannot reach the port directly and forge X-Forwarded-For.
+      - "3000:3000"

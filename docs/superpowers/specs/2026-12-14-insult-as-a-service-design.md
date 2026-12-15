@@ -77,7 +77,7 @@ Query parameters on the insult endpoints:
 
 - `type`: one of the six types. Unknown or missing falls back to `general` (never an error, so a typo cannot break a pipeline step).
 - `spicy`: `1` or `true` opts in to the sweary pool (default mild only). With `spicy` on, the pool is mild plus spicy.
-- `seed`: any string up to 128 characters. A deterministic pick (hash of seed, type and tone), so a re-run of the same commit gives the same insult. Without a seed the pick is random and responses are `Cache-Control: no-store`. With a seed they are cacheable (`public, max-age=86400`).
+- `seed`: a string of 1 to 128 characters (empty or longer is ignored and the pick is random). A deterministic pick (hash of seed, type and tone), so a re-run of the same commit gives the same insult. Without a seed the pick is random and responses are `Cache-Control: no-store`. With a seed they are cacheable (`public, max-age=86400`).
 
 Other behaviour: open CORS, `405` for non-GET, `404` JSON for unknown paths, `X-Content-Type-Options: nosniff`. Rate limiting is left to Cloudflare; the Docker image has an optional in-process limit via env var.
 

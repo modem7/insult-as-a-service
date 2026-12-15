@@ -1,0 +1,155 @@
+# insult-as-a-service
+
+A tiny public API that insults failed CI jobs. Ask for an insult matched to the kind of failure (build, test, lint, deploy, timeout) and drop it into your GitHub, GitLab, Drone or Woodpecker pipeline.
+
+```console
+$ curl -s "https://insult.example.com/insult/text?type=test"
+Your test double has more integrity than the test.
+```
+
+Inspired by [`zsh-insulter`](https://github.com/NoobGajen/zsh-insulter) and [`no-as-a-service`](https://github.com/hotheadhacker/no-as-a-service).
+
+## API
+
+| Endpoint | Returns |
+| --- | --- |
+| `GET /` and `GET /insult` | JSON: the insult, its type and whether it is spicy |
+| `GET /insult/text` | The insult as plain text |
+| `GET /insult/markdown` | The insult as a Markdown blockquote |
+| `GET /count` | How many insults there are per type and level |
+| `GET /healthz` | `ok` when the service is up |
+
+Query parameters for the three insult endpoints:
+
+- `type` (case-insensitive): one of `build`, `test`, `lint`, `deploy`, `timeout` or `general`. Anything else falls back to `general`.
+- `spicy`: `true` or `1` to include the sweary ones. Off by default, so mild is safe for work.
+- `seed`: any string up to 128 characters (longer is ignored, giving a random insult), for example a commit SHA. The same seed returns the same insult (until the pool changes in a new release), so a re-run of a job repeats itself.
+
+Caching: with a `seed` the response is cacheable for a day (`public, max-age=86400`). Without one it is `no-store`, so every call is fresh.
+
+## Use it in your pipeline
+
+Every snippet uses a 5 second timeout and `|| true`, so the insulter can never fail or slow your build.
+
+GitHub Actions:
+
+```yaml
+- name: Insult
+  if: failure()
+  run: curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test&seed=${GITHUB_SHA}" || true
+```
+
+GitHub Actions, as a PR comment (needs `permissions: pull-requests: write`):
+
+```yaml
+- name: Insult in a comment
+  if: failure() && github.event_name == 'pull_request'
+  env:
+    GH_TOKEN: ${{ github.token }}
+  run: |
+    body="$(curl -fsS --max-time 5 "https://insult.example.com/insult/markdown?type=build&seed=${GITHUB_SHA}" || true)"
+    [ -n "$body" ] && gh pr comment "${{ github.event.pull_request.number }}" --body "$body" || true
+```
+
+GitLab CI:
+
+```yaml
+test:
+  script:
+    - npm test
+  after_script:
+    - |
+      if [ "$CI_JOB_STATUS" = "failed" ]; then
+        curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test&seed=$CI_COMMIT_SHA" || true
+      fi
+```
+
+GitLab CI, as a merge request note (needs a project access token in `GITLAB_TOKEN`):
+
+```yaml
+  after_script:
+    - |
+      if [ "$CI_JOB_STATUS" = "failed" ] && [ -n "$CI_MERGE_REQUEST_IID" ]; then
+        body="$(curl -fsS --max-time 5 "https://insult.example.com/insult/markdown?type=build&seed=$CI_COMMIT_SHA" || true)"
+        [ -n "$body" ] && curl -fsS --max-time 5 --request POST --header "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+          --data-urlencode "body=$body" \
+          "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests/$CI_MERGE_REQUEST_IID/notes" || true
+      fi
+```
+
+Drone:
+
+```yaml
+steps:
+  - name: insult
+    image: curlimages/curl
+    commands:
+      - curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=build&seed=$DRONE_COMMIT_SHA" || true
+    when:
+      status: [failure]
+```
+
+Woodpecker:
+
+```yaml
+steps:
+  - name: insult
+    image: curlimages/curl
+    commands:
+      - curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=build&seed=$CI_COMMIT_SHA" || true
+    when:
+      - event: [push, pull_request, tag]
+        status: [failure]
+```
+
+Plain shell:
+
+```bash
+make test || { curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test" || true; exit 1; }
+```
+
+## Self-hosting
+
+```yaml
+services:
+  insult:
+    image: ghcr.io/modem7/insult-as-a-service:latest
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PORT: "3000"
+      RATE_LIMIT_PER_MINUTE: "120"
+      # TRUST_PROXY: "true"
+    ports:
+      # With TRUST_PROXY, use "127.0.0.1:3000:3000" so clients cannot reach the port directly.
+      - "3000:3000"
+```
+
+Or with plain Docker:
+
+```bash
+docker run -d --name insult -p 3000:3000 --read-only ghcr.io/modem7/insult-as-a-service:latest
+```
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `PORT` | `3000` | Port to listen on |
+| `RATE_LIMIT_PER_MINUTE` | `0` (off) | Requests per minute per client; over the limit gets `429` |
+| `TRUST_PROXY` | `false` | See below |
+
+**Behind a reverse proxy, set `TRUST_PROXY=true`.** By default the rate limit keys on the socket address, because `X-Forwarded-For` is trivially spoofed by any client. Behind a proxy every request arrives from the proxy's address, so all clients would share one limit. With `TRUST_PROXY=true` the limit keys on the rightmost `X-Forwarded-For` entry, which is the one your proxy appended. Only enable it when a proxy you control sits in front and sets that header; exposed directly to the internet, it lets clients dodge the limit. It also assumes a single proxy hop: behind a chain such as a CDN then a reverse proxy, the rightmost entry is the CDN's address, so clients share one limit.
+
+## Deploying the Worker
+
+```bash
+npm run worker:deploy
+```
+
+The release workflow does this on a `v*` tag. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Rate limiting on the Worker is Cloudflare's job, so `RATE_LIMIT_PER_MINUTE` and `TRUST_PROXY` apply to the Docker image only.
+
+## Contributing and licence
+
+Want to add insults? See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licence; credits for adapted lines are in [NOTICE](NOTICE).
