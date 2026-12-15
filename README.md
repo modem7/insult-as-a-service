@@ -1,5 +1,7 @@
 # insult-as-a-service
 
+[![Vibe coded with Claude](https://img.shields.io/badge/vibe%20coded%20with-Claude-D97757)](#how-this-was-made) [![CI](https://github.com/modem7/insult-as-a-service/actions/workflows/ci.yml/badge.svg)](https://github.com/modem7/insult-as-a-service/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
 A tiny public API that insults failed CI jobs. Ask for an insult matched to the kind of failure (build, test, lint, deploy, timeout) and drop it into any CI pipeline: GitHub, GitLab, Drone, Woodpecker, Jenkins and more.
 
 ```console
@@ -231,7 +233,7 @@ The release workflow does this on a `v*` tag. It needs two repository secrets: `
 
 ## How this was made
 
-This project was vibe coded with [Claude](https://claude.com/claude-code) (an AI assistant from Anthropic), directed and reviewed by [modem7](https://github.com/modem7). The code, tests, CI workflows, docs and most of the insults were written by the AI. The tests and CI check the behaviour, but treat it as you would any code you have not read yourself, and read it before you run it somewhere important.
+> Vibe coded with [Claude](https://claude.com/claude-code), directed and reviewed by [modem7](https://github.com/modem7). The code, tests, docs and most of the insults are AI-written. Tests and CI check the behaviour, but read it before you rely on it.
 
 ## Contributing and licence
 
