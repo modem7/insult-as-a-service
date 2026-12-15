@@ -3,7 +3,7 @@
 A tiny public API that insults failed CI jobs. Ask for an insult matched to the kind of failure (build, test, lint, deploy, timeout) and drop it into any CI pipeline: GitHub, GitLab, Drone, Woodpecker, Jenkins and more.
 
 ```console
-$ curl -s "https://insult.example.com/insult/text?type=test"
+$ curl -s "https://iaas.modem7.com/insult/text?type=test"
 Your test double has more integrity than the test.
 ```
 
@@ -45,7 +45,7 @@ GitHub Actions:
 ```yaml
 - name: Insult
   if: failure()
-  run: curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test&seed=${GITHUB_SHA}" || true
+  run: curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test&seed=${GITHUB_SHA}" || true
 ```
 
 GitHub Actions, as a PR comment (needs `permissions: pull-requests: write`):
@@ -56,7 +56,7 @@ GitHub Actions, as a PR comment (needs `permissions: pull-requests: write`):
   env:
     GH_TOKEN: ${{ github.token }}
   run: |
-    body="$(curl -fsS --max-time 5 "https://insult.example.com/insult/markdown?type=build&seed=${GITHUB_SHA}" || true)"
+    body="$(curl -fsS --max-time 5 "https://iaas.modem7.com/insult/markdown?type=build&seed=${GITHUB_SHA}" || true)"
     [ -n "$body" ] && gh pr comment "${{ github.event.pull_request.number }}" --body "$body" || true
 ```
 
@@ -69,7 +69,7 @@ test:
   after_script:
     - |
       if [ "$CI_JOB_STATUS" = "failed" ]; then
-        curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test&seed=$CI_COMMIT_SHA" || true
+        curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test&seed=$CI_COMMIT_SHA" || true
       fi
 ```
 
@@ -79,7 +79,7 @@ GitLab CI, as a merge request note (needs a project access token in `GITLAB_TOKE
   after_script:
     - |
       if [ "$CI_JOB_STATUS" = "failed" ] && [ -n "$CI_MERGE_REQUEST_IID" ]; then
-        body="$(curl -fsS --max-time 5 "https://insult.example.com/insult/markdown?type=build&seed=$CI_COMMIT_SHA" || true)"
+        body="$(curl -fsS --max-time 5 "https://iaas.modem7.com/insult/markdown?type=build&seed=$CI_COMMIT_SHA" || true)"
         [ -n "$body" ] && curl -fsS --max-time 5 --request POST --header "PRIVATE-TOKEN: $GITLAB_TOKEN" \
           --data-urlencode "body=$body" \
           "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests/$CI_MERGE_REQUEST_IID/notes" || true
@@ -93,7 +93,7 @@ steps:
   - name: insult
     image: curlimages/curl
     commands:
-      - curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=build&seed=$DRONE_COMMIT_SHA" || true
+      - curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=build&seed=$DRONE_COMMIT_SHA" || true
     when:
       status: [failure]
 ```
@@ -105,7 +105,7 @@ steps:
   - name: insult
     image: curlimages/curl
     commands:
-      - curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=build&seed=$CI_COMMIT_SHA" || true
+      - curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=build&seed=$CI_COMMIT_SHA" || true
     when:
       - event: [push, pull_request, tag]
         status: [failure]
@@ -125,7 +125,7 @@ pipeline {
   }
   post {
     failure {
-      sh 'curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test&seed=$GIT_COMMIT" || true'
+      sh 'curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test&seed=$GIT_COMMIT" || true'
     }
   }
 }
@@ -140,7 +140,7 @@ steps:
   - run:
       name: Insult
       when: on_fail
-      command: curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test&seed=${CIRCLE_SHA1}" || true
+      command: curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test&seed=${CIRCLE_SHA1}" || true
 ```
 
 Bitbucket Pipelines:
@@ -154,7 +154,7 @@ pipelines:
         after-script:
           - |
             if [ "$BITBUCKET_EXIT_CODE" != "0" ]; then
-              curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test&seed=$BITBUCKET_COMMIT" || true
+              curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test&seed=$BITBUCKET_COMMIT" || true
             fi
 ```
 
@@ -163,7 +163,7 @@ Azure Pipelines:
 ```yaml
 steps:
   - script: npm test
-  - script: curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test&seed=$(Build.SourceVersion)" || true
+  - script: curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test&seed=$(Build.SourceVersion)" || true
     displayName: Insult
     condition: failed()
 ```
@@ -174,7 +174,7 @@ Travis CI:
 script:
   - npm test
 after_failure:
-  - curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test&seed=$TRAVIS_COMMIT" || true
+  - curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test&seed=$TRAVIS_COMMIT" || true
 ```
 
 Anything else (Buildkite, TeamCity, Makefiles, git hooks) can use the plain shell form below. The only requirement is `curl` and a step that runs when the job fails.
@@ -182,7 +182,7 @@ Anything else (Buildkite, TeamCity, Makefiles, git hooks) can use the plain shel
 Plain shell:
 
 ```bash
-make test || { curl -fsS --max-time 5 "https://insult.example.com/insult/text?type=test" || true; exit 1; }
+make test || { curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test" || true; exit 1; }
 ```
 
 ## Self-hosting
