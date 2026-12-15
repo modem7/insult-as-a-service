@@ -1,0 +1,20 @@
+name: Smoke test
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Base URL to test
+        default: https://iaas.modem7.com
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - env:
+          URL: ${{ inputs.url }}
+        run: scripts/smoke-live.sh "$URL"
