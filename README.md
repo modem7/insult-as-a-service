@@ -27,6 +27,12 @@ Query parameters for the three insult endpoints:
 
 Caching: with a `seed` the response is cacheable for a day (`public, max-age=86400`). Without one it is `no-store`, so every call is fresh.
 
+## How it works
+
+![Request flow: a failed CI job calls the Node server or the Cloudflare Worker, which share one app. Each request passes a CORS and method guard, an optional rate limiter and a router, then the insult handler parses type, spicy and seed, picks from the insult pool and formats the reply.](docs/request-flow.svg)
+
+Both entry points build the same app. The Node image can add a per-client rate limit; the Worker leaves that to Cloudflare. [The diagram source](docs/request-flow.html) cites the code behind each arrow.
+
 ## Use it in your pipeline
 
 Every snippet uses a 5 second timeout and `|| true`, so the insulter can never fail or slow your build.
