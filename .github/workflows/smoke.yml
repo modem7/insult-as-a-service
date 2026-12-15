@@ -5,7 +5,7 @@ on:
     inputs:
       url:
         description: Base URL to test
-        default: https://iaas.modem7.com
+        default: https://insult-as-a-service.modem7.workers.dev
 
 permissions:
   contents: read

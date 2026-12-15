@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Smoke-test a deployed instance. Usage: scripts/smoke-live.sh https://iaas.modem7.com
+# Smoke-test a deployed instance. Usage: scripts/smoke-live.sh https://insult-as-a-service.modem7.workers.dev
 # Retries the first request so a fresh custom domain has time to get DNS and a certificate.
 set -euo pipefail
 
