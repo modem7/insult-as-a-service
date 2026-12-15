@@ -9,8 +9,16 @@ base="${base%/}"
 fail() { echo "smoke FAIL: $*" >&2; exit 1; }
 
 for i in $(seq 1 30); do
-  if [ "$(curl -s -o /dev/null -w '%{http_code}' "$base/healthz" || true)" = "200" ]; then break; fi
-  [ "$i" = 30 ] && fail "$base/healthz never returned 200"
+  code=$(curl -sS -o /dev/null -w '%{http_code}' "$base/healthz" 2>&1 || true)
+  [ "$code" = "200" ] && break
+  echo "attempt $i: /healthz -> $code"
+  if [ "$i" = 30 ]; then
+    echo "--- last response headers ---" >&2
+    curl -sS -m 15 -I "$base/healthz" >&2 || true
+    echo "--- resolved addresses ---" >&2
+    getent hosts "${base#*://}" >&2 || true
+    fail "$base/healthz never returned 200"
+  fi
   sleep 10
 done
 
