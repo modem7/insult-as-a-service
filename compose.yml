@@ -1,6 +1,6 @@
 services:
   insult:
-    image: ghcr.io/modem7/insult-as-a-service:latest
+    image: ghcr.io/modem7/insult-as-a-service:latest@sha256:ca63c051b148bc4d97cb99d6756d02c8bb75b539c377bcd43f5cc74e7fce2ef8
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]
