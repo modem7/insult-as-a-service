@@ -11,7 +11,7 @@ Your test double has more integrity than the test.
 
 The service is also served at <https://iaas.modem7.com>. Use the `workers.dev` address above from CI: the custom domain sits behind Cloudflare bot protection, which challenges requests from datacenter IPs.
 
-Inspired by [`zsh-insulter`](https://github.com/NoobGajen/zsh-insulter) and [`no-as-a-service`](https://github.com/hotheadhacker/no-as-a-service).
+Inspired by [`zsh-insulter`](https://github.com/modem7/zsh-insulter) and [`no-as-a-service`](https://github.com/hotheadhacker/no-as-a-service).
 
 ## API
 
