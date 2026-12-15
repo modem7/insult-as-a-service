@@ -1,8 +1,8 @@
 {
-  "build": { "mild": 40, "spicy": 20 },
-  "test": { "mild": 40, "spicy": 20 },
-  "lint": { "mild": 30, "spicy": 15 },
-  "deploy": { "mild": 30, "spicy": 15 },
-  "timeout": { "mild": 25, "spicy": 12 },
-  "general": { "mild": 50, "spicy": 25 }
+  "build": { "mild": 80, "spicy": 40 },
+  "test": { "mild": 80, "spicy": 40 },
+  "lint": { "mild": 60, "spicy": 30 },
+  "deploy": { "mild": 60, "spicy": 30 },
+  "timeout": { "mild": 50, "spicy": 24 },
+  "general": { "mild": 100, "spicy": 50 }
 }
