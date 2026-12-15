@@ -229,6 +229,10 @@ npm run worker:deploy
 
 The release workflow does this on a `v*` tag. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Rate limiting on the Worker is Cloudflare's job, so `RATE_LIMIT_PER_MINUTE` and `TRUST_PROXY` apply to the Docker image only.
 
+## How this was made
+
+This project was vibe coded with [Claude](https://claude.com/claude-code) (an AI assistant from Anthropic), directed and reviewed by [modem7](https://github.com/modem7). The code, tests, CI workflows, docs and most of the insults were written by the AI. The tests and CI check the behaviour, but treat it as you would any code you have not read yourself, and read it before you run it somewhere important.
+
 ## Contributing and licence
 
 Want to add insults? See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licence; credits for adapted lines are in [NOTICE](NOTICE).
