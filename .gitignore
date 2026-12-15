@@ -4,3 +4,11 @@ dist-worker/
 .wrangler/
 .env
 *.log
+
+# Claude / desloppify / editors / OS
+.claude/
+.desloppify/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
