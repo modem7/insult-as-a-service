@@ -29,9 +29,12 @@ Caching: with a `seed` the response is cacheable for a day (`public, max-age=864
 
 ## How it works
 
-![Request flow: a failed CI job calls the Node server or the Cloudflare Worker, which share one app. Each request passes a CORS and method guard, an optional rate limiter and a router, then the insult handler parses type, spicy and seed, picks from the insult pool and formats the reply.](docs/request-flow.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/request-flow-dark.svg">
+  <img src="docs/request-flow.svg" alt="Request flow: a failed CI job calls the Node server or the Cloudflare Worker, which share one app. Each request passes a CORS and method guard, an optional rate limiter and a router, then the insult handler parses type, spicy and seed, picks from the insult pool and formats the reply.">
+</picture>
 
-Both entry points build the same app. The Node image can add a per-client rate limit; the Worker leaves that to Cloudflare. [The diagram source](docs/request-flow.html) cites the code behind each arrow.
+Both entry points build the same app. The Node image can add a per-client rate limit; the Worker leaves that to Cloudflare. The diagram sources ([light](docs/request-flow.html), [dark](docs/request-flow-dark.html)) cite the code behind each arrow.
 
 ## Use it in your pipeline
 
