@@ -1,13 +1,17 @@
 # insult-as-a-service
 
+[![Vibe coded with Claude](https://img.shields.io/badge/vibe%20coded%20with-Claude-D97757)](#how-this-was-made) [![CI](https://github.com/modem7/insult-as-a-service/actions/workflows/ci.yml/badge.svg)](https://github.com/modem7/insult-as-a-service/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
 A tiny public API that insults failed CI jobs. Ask for an insult matched to the kind of failure (build, test, lint, deploy, timeout) and drop it into any CI pipeline: GitHub, GitLab, Drone, Woodpecker, Jenkins and more.
 
 ```console
-$ curl -s "https://iaas.modem7.com/insult/text?type=test"
+$ curl -s "https://insult-as-a-service.modem7.workers.dev/insult/text?type=test"
 Your test double has more integrity than the test.
 ```
 
-Inspired by [`zsh-insulter`](https://github.com/NoobGajen/zsh-insulter) and [`no-as-a-service`](https://github.com/hotheadhacker/no-as-a-service).
+The service is also served at <https://iaas.modem7.com>. Use the `workers.dev` address above from CI: the custom domain sits behind Cloudflare bot protection, which challenges requests from datacenter IPs.
+
+Inspired by [`zsh-insulter`](https://github.com/modem7/zsh-insulter) and [`no-as-a-service`](https://github.com/hotheadhacker/no-as-a-service).
 
 ## API
 
@@ -45,7 +49,7 @@ GitHub Actions:
 ```yaml
 - name: Insult
   if: failure()
-  run: curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test&seed=${GITHUB_SHA}" || true
+  run: curl -fsS --max-time 5 "https://insult-as-a-service.modem7.workers.dev/insult/text?type=test&seed=${GITHUB_SHA}" || true
 ```
 
 GitHub Actions, as a PR comment (needs `permissions: pull-requests: write`):
@@ -56,7 +60,7 @@ GitHub Actions, as a PR comment (needs `permissions: pull-requests: write`):
   env:
     GH_TOKEN: ${{ github.token }}
   run: |
-    body="$(curl -fsS --max-time 5 "https://iaas.modem7.com/insult/markdown?type=build&seed=${GITHUB_SHA}" || true)"
+    body="$(curl -fsS --max-time 5 "https://insult-as-a-service.modem7.workers.dev/insult/markdown?type=build&seed=${GITHUB_SHA}" || true)"
     [ -n "$body" ] && gh pr comment "${{ github.event.pull_request.number }}" --body "$body" || true
 ```
 
@@ -69,7 +73,7 @@ test:
   after_script:
     - |
       if [ "$CI_JOB_STATUS" = "failed" ]; then
-        curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test&seed=$CI_COMMIT_SHA" || true
+        curl -fsS --max-time 5 "https://insult-as-a-service.modem7.workers.dev/insult/text?type=test&seed=$CI_COMMIT_SHA" || true
       fi
 ```
 
@@ -79,7 +83,7 @@ GitLab CI, as a merge request note (needs a project access token in `GITLAB_TOKE
   after_script:
     - |
       if [ "$CI_JOB_STATUS" = "failed" ] && [ -n "$CI_MERGE_REQUEST_IID" ]; then
-        body="$(curl -fsS --max-time 5 "https://iaas.modem7.com/insult/markdown?type=build&seed=$CI_COMMIT_SHA" || true)"
+        body="$(curl -fsS --max-time 5 "https://insult-as-a-service.modem7.workers.dev/insult/markdown?type=build&seed=$CI_COMMIT_SHA" || true)"
         [ -n "$body" ] && curl -fsS --max-time 5 --request POST --header "PRIVATE-TOKEN: $GITLAB_TOKEN" \
           --data-urlencode "body=$body" \
           "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests/$CI_MERGE_REQUEST_IID/notes" || true
@@ -93,7 +97,7 @@ steps:
   - name: insult
     image: curlimages/curl
     commands:
-      - curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=build&seed=$DRONE_COMMIT_SHA" || true
+      - curl -fsS --max-time 5 "https://insult-as-a-service.modem7.workers.dev/insult/text?type=build&seed=$DRONE_COMMIT_SHA" || true
     when:
       status: [failure]
 ```
@@ -105,7 +109,7 @@ steps:
   - name: insult
     image: curlimages/curl
     commands:
-      - curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=build&seed=$CI_COMMIT_SHA" || true
+      - curl -fsS --max-time 5 "https://insult-as-a-service.modem7.workers.dev/insult/text?type=build&seed=$CI_COMMIT_SHA" || true
     when:
       - event: [push, pull_request, tag]
         status: [failure]
@@ -125,7 +129,7 @@ pipeline {
   }
   post {
     failure {
-      sh 'curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test&seed=$GIT_COMMIT" || true'
+      sh 'curl -fsS --max-time 5 "https://insult-as-a-service.modem7.workers.dev/insult/text?type=test&seed=$GIT_COMMIT" || true'
     }
   }
 }
@@ -140,7 +144,7 @@ steps:
   - run:
       name: Insult
       when: on_fail
-      command: curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test&seed=${CIRCLE_SHA1}" || true
+      command: curl -fsS --max-time 5 "https://insult-as-a-service.modem7.workers.dev/insult/text?type=test&seed=${CIRCLE_SHA1}" || true
 ```
 
 Bitbucket Pipelines:
@@ -154,7 +158,7 @@ pipelines:
         after-script:
           - |
             if [ "$BITBUCKET_EXIT_CODE" != "0" ]; then
-              curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test&seed=$BITBUCKET_COMMIT" || true
+              curl -fsS --max-time 5 "https://insult-as-a-service.modem7.workers.dev/insult/text?type=test&seed=$BITBUCKET_COMMIT" || true
             fi
 ```
 
@@ -163,7 +167,7 @@ Azure Pipelines:
 ```yaml
 steps:
   - script: npm test
-  - script: curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test&seed=$(Build.SourceVersion)" || true
+  - script: curl -fsS --max-time 5 "https://insult-as-a-service.modem7.workers.dev/insult/text?type=test&seed=$(Build.SourceVersion)" || true
     displayName: Insult
     condition: failed()
 ```
@@ -174,7 +178,7 @@ Travis CI:
 script:
   - npm test
 after_failure:
-  - curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test&seed=$TRAVIS_COMMIT" || true
+  - curl -fsS --max-time 5 "https://insult-as-a-service.modem7.workers.dev/insult/text?type=test&seed=$TRAVIS_COMMIT" || true
 ```
 
 Anything else (Buildkite, TeamCity, Makefiles, git hooks) can use the plain shell form below. The only requirement is `curl` and a step that runs when the job fails.
@@ -182,7 +186,7 @@ Anything else (Buildkite, TeamCity, Makefiles, git hooks) can use the plain shel
 Plain shell:
 
 ```bash
-make test || { curl -fsS --max-time 5 "https://iaas.modem7.com/insult/text?type=test" || true; exit 1; }
+make test || { curl -fsS --max-time 5 "https://insult-as-a-service.modem7.workers.dev/insult/text?type=test" || true; exit 1; }
 ```
 
 ## Self-hosting
@@ -226,6 +230,10 @@ npm run worker:deploy
 ```
 
 The release workflow does this on a `v*` tag. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Rate limiting on the Worker is Cloudflare's job, so `RATE_LIMIT_PER_MINUTE` and `TRUST_PROXY` apply to the Docker image only.
+
+## How this was made
+
+> Vibe coded with [Claude](https://claude.com/claude-code), directed and reviewed by [modem7](https://github.com/modem7). The code, tests, docs and most of the insults are AI-written. Tests and CI check the behaviour, but read it before you rely on it.
 
 ## Contributing and licence
 
