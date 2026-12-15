@@ -2,3 +2,7 @@ name = "insult-as-a-service"
 main = "src/worker.ts"
 compatibility_date = "2026-12-01"
 workers_dev = true
+
+# Served on a custom domain; Cloudflare creates the DNS record and certificate.
+# The zone (modem7.com) must be on the same Cloudflare account as the token.
+routes = [{ pattern = "iaas.modem7.com", custom_domain = true }]
