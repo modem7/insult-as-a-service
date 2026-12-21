@@ -11,6 +11,10 @@ export type TargetMap = Record<FailureType, Minimums>;
 // biome-ignore lint/suspicious/noControlCharactersInRegex: rejecting control characters is the point
 const CONTROL = /[\u0000-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/;
 
+// Unicode format characters (zero-width space and joiners, soft hyphen, word joiner, BOM, bidi marks).
+// They are invisible, so they can hide a profane word from the \b check.
+const FORMAT = /\p{Cf}/u;
+
 export function validateInsults(pool: unknown): string[] {
   if (!Array.isArray(pool)) return ['pool must be an array'];
   const errors: string[] = [];
@@ -39,6 +43,7 @@ export function validateInsults(pool: unknown): string[] {
       errors.push(`${at}: text must be 1 to 200 characters`);
     }
     if (CONTROL.test(text)) errors.push(`${at}: text has control characters or a newline`);
+    if (FORMAT.test(text)) errors.push(`${at}: text has invisible format characters`);
     const key = text.trim().toLowerCase();
     if (seen.has(key)) errors.push(`${at}: duplicate text "${text}"`);
     seen.add(key);

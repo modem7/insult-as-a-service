@@ -11,9 +11,23 @@ describe('containsProfanity', () => {
     expect(containsProfanity('Bloody hell')).toBe(true);
     expect(containsProfanity('the class will assume a shell')).toBe(false);
   });
+  it('sees through invisible format characters', () => {
+    for (const c of ['\u00ad', '\u200b', '\u200c', '\u200d', '\u2060', '\ufeff']) {
+      expect(containsProfanity(`what a sh${c}it build`)).toBe(true);
+    }
+  });
 });
 
 describe('validateInsults', () => {
+  it('rejects invisible format characters', () => {
+    for (const c of ['\u00ad', '\u200b', '\u200c', '\u200d', '\u2060', '\ufeff']) {
+      expect(validateInsults([{ ...ok, text: `A fine${c} insult.` }]).length).toBeGreaterThan(0);
+    }
+  });
+  it('flags a mild entry hiding a profane word behind a zero-width space', () => {
+    const errors = validateInsults([{ ...ok, text: 'What a sh\u200bit build.' }]);
+    expect(errors.some((e) => e.includes('mild entry contains profanity'))).toBe(true);
+  });
   it('accepts a valid pool', () => {
     expect(validateInsults([ok])).toEqual([]);
   });
