@@ -229,7 +229,7 @@ docker run -d --name insult -p 3000:3000 --read-only ghcr.io/modem7/insult-as-a-
 npm run worker:deploy
 ```
 
-The release workflow does this on a `v*` tag. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The Worker rate limits through the `RATE_LIMITER` binding in `wrangler.toml` (120 requests per 60 seconds per client, keyed on `CF-Connecting-IP`; the binding's period can only be 10 or 60 seconds). Without the binding, as in `wrangler dev`, it does not rate limit. `RATE_LIMIT_PER_MINUTE` and `TRUST_PROXY` apply to the Docker image only.
+The release workflow does this on a `v*` tag, once a reviewer approves the `production` environment. Only repository admins can create `v*` tags (a tag ruleset). It needs two secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; keep them as secrets of the `production` environment, not repository secrets, so a workflow on another branch cannot read them. The Worker rate limits through the `RATE_LIMITER` binding in `wrangler.toml` (120 requests per 60 seconds per client, keyed on `CF-Connecting-IP`; the binding's period can only be 10 or 60 seconds). Without the binding, as in `wrangler dev`, it does not rate limit. `RATE_LIMIT_PER_MINUTE` and `TRUST_PROXY` apply to the Docker image only.
 
 ## Security
 
