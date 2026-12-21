@@ -231,6 +231,16 @@ npm run worker:deploy
 
 The release workflow does this on a `v*` tag. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Rate limiting on the Worker is Cloudflare's job, so `RATE_LIMIT_PER_MINUTE` and `TRUST_PROXY` apply to the Docker image only.
 
+## Security
+
+On 21 Dec 2026 the code and the live API were checked with automated, model-assisted tools:
+
+- **Code audit:** Cloudflare's open-source security-audit skill (three reviewer agents, an independent second check of each finding, and a cross-unit pass) found 1 medium and 4 low issues, and no critical or high ones.
+- **Dependencies:** an OSV lookup found 0 advisories in the 232 locked packages.
+- **Live API:** probed read-only for methods, CORS, input handling and response headers.
+
+The findings are being fixed or tracked in pull requests and issues. This was an automated review, not a certification, and it does not replace human review. To report a problem, open an issue.
+
 ## How this was made
 
 > Vibe coded with [Claude](https://claude.com/claude-code), directed and reviewed by [modem7](https://github.com/modem7). The code, tests, docs and most of the insults are AI-written. Tests and CI check the behaviour, but read it before you rely on it.
