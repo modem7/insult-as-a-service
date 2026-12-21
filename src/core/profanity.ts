@@ -38,6 +38,9 @@ const WORDS = [
 
 const PATTERN = new RegExp(`\\b(?:${WORDS.join('|')})(?:s|es|ed|ing|ted|ting)?\\b`, 'i');
 
+const INVISIBLE = /\p{Cf}/gu;
+
 export function containsProfanity(text: string): boolean {
-  return PATTERN.test(text);
+  // Strip invisible format characters first so one inside a word cannot dodge the \b match.
+  return PATTERN.test(text.replace(INVISIBLE, ''));
 }
