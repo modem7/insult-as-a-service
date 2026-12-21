@@ -6,3 +6,14 @@ workers_dev = true
 # Served on a custom domain; Cloudflare creates the DNS record and certificate.
 # The zone (modem7.com) must be on the same Cloudflare account as the token.
 routes = [{ pattern = "iaas.modem7.com", custom_domain = true }]
+
+# Per-client rate limit, keyed on CF-Connecting-IP in src/cfratelimit.ts. Counts are kept per
+# Cloudflare location. `period` can only be 10 or 60 seconds. Keep it in step with the
+# Retry-After value in src/worker.ts. Without the binding (tests, `wrangler dev`) the Worker
+# does not rate limit.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 120
+  period = 60

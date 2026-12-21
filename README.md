@@ -38,7 +38,7 @@ Caching: with a `seed` the response is cacheable for a day (`public, max-age=864
   <img src="docs/request-flow.svg" alt="Request flow: a failed CI job calls the Node server or the Cloudflare Worker, which share one app. Each request passes a CORS and method guard, an optional rate limiter and a router, then the insult handler parses type, spicy and seed, picks from the insult pool and formats the reply.">
 </picture>
 
-Both entry points build the same app. The Node image can add a per-client rate limit; the Worker leaves that to Cloudflare. The diagram sources ([light](docs/request-flow.html), [dark](docs/request-flow-dark.html)) cite the code behind each arrow.
+Both entry points build the same app. The Node image can add a per-client in-memory rate limit; the Worker uses a Cloudflare rate limiting binding (120 requests per 60 seconds per `CF-Connecting-IP`, counted per Cloudflare location). The diagram sources ([light](docs/request-flow.html), [dark](docs/request-flow-dark.html)) cite the code behind each arrow.
 
 ## Use it in your pipeline
 
@@ -229,7 +229,7 @@ docker run -d --name insult -p 3000:3000 --read-only ghcr.io/modem7/insult-as-a-
 npm run worker:deploy
 ```
 
-The release workflow does this on a `v*` tag. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Rate limiting on the Worker is Cloudflare's job, so `RATE_LIMIT_PER_MINUTE` and `TRUST_PROXY` apply to the Docker image only.
+The release workflow does this on a `v*` tag. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The Worker rate limits through the `RATE_LIMITER` binding in `wrangler.toml` (120 requests per 60 seconds per client, keyed on `CF-Connecting-IP`; the binding's period can only be 10 or 60 seconds). Without the binding, as in `wrangler dev`, it does not rate limit. `RATE_LIMIT_PER_MINUTE` and `TRUST_PROXY` apply to the Docker image only.
 
 ## How this was made
 
