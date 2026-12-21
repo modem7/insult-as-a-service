@@ -1,5 +1,9 @@
 import insults from '../data/insults.json' with { type: 'json' };
 import { createApp } from './app.js';
+import { workerRateLimit } from './cfratelimit.js';
 import type { Insult } from './core/types.js';
 
-export default createApp(insults as Insult[]);
+// Matches `period` of the RATE_LIMITER binding in wrangler.toml.
+const app = createApp(insults as Insult[], { limiter: workerRateLimit(60) });
+
+export default app;
