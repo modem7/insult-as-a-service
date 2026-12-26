@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Alex Lane (modem7)
 export const TYPES = ['build', 'test', 'lint', 'deploy', 'timeout', 'general'] as const;
 
 export type FailureType = (typeof TYPES)[number];

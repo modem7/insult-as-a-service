@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Alex Lane (modem7)
 import { readFileSync } from 'node:fs';
 import { countPool } from '../src/core/count.js';
 import { type Insult, TYPES } from '../src/core/types.js';

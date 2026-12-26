@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Alex Lane (modem7)
 import { describe, expect, it } from 'vitest';
 import { containsProfanity } from '../src/core/profanity.js';
 import type { Insult } from '../src/core/types.js';

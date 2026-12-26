@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Alex Lane (modem7)
 import { type FailureType, TYPES } from './types.js';
 
 export const MAX_SEED = 128;

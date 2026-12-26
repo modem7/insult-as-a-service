@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Alex Lane (modem7)
 import type { MiddlewareHandler } from 'hono';
 
 /** The shape of a Cloudflare Workers rate limiting binding (`[[ratelimits]]` in wrangler.toml). */

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Alex Lane (modem7)
 import { describe, expect, it } from 'vitest';
 import insults from '../data/insults.json' with { type: 'json' };
 import targets from '../data/targets.json' with { type: 'json' };

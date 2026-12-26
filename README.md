@@ -1,6 +1,6 @@
 # insult-as-a-service
 
-[![Vibe coded with Claude](https://img.shields.io/badge/vibe%20coded%20with-Claude-D97757)](#how-this-was-made) [![CI](https://github.com/modem7/insult-as-a-service/actions/workflows/ci.yml/badge.svg)](https://github.com/modem7/insult-as-a-service/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![Vibe coded with Claude](https://img.shields.io/badge/vibe%20coded%20with-Claude-D97757)](#how-this-was-made) [![CI](https://github.com/modem7/insult-as-a-service/actions/workflows/ci.yml/badge.svg)](https://github.com/modem7/insult-as-a-service/actions/workflows/ci.yml) [![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue)](LICENSE)
 
 A tiny public API that insults failed CI jobs. Ask for an insult matched to the kind of failure (build, test, lint, deploy, timeout) and drop it into any CI pipeline: GitHub, GitLab, Drone, Woodpecker, Jenkins and more.
 
@@ -247,4 +247,4 @@ The findings are being fixed or tracked in pull requests and issues. This was an
 
 ## Contributing and licence
 
-Want to add insults? See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licence; credits for adapted lines are in [NOTICE](NOTICE).
+Want to add insults? See [CONTRIBUTING.md](CONTRIBUTING.md). AGPL-3.0-or-later; attribution terms and credits for adapted lines are in [NOTICE](NOTICE).
