@@ -1,8 +1,48 @@
 insult-as-a-service
-Copyright (c) 2026 modem7
+Copyright (c) 2026 Alex Lane (modem7)
+https://github.com/modem7/insult-as-a-service
 
-Some insults are adapted from modem7/zsh-insulter, a fork of NoobGajen/zsh-insulter,
-which is released under the MIT licence. Their copyright remains with their authors.
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. It is distributed WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See LICENSE.
+
+Additional terms under section 7 of the GNU AGPL version 3:
+
+- 7(b): you must keep the attribution "Alex Lane (modem7)" and the address above in
+  this NOTICE file, in source file headers, and in any Appropriate Legal Notices
+  shown by works that contain this code.
+- 7(c): you must not misrepresent where this code came from, and you must mark
+  modified versions as different from the original.
+
+Versions released before this licence change were published under the MIT
+licence and remain available under it.
+
+Some insults are adapted from modem7/zsh-insulter, which is based on
+hkbakke/bash-insulter. Their copyright remains with their authors:
+
+MIT License
+
+Copyright (c) 2017 hkbakke
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 Inspired by hotheadhacker/no-as-a-service (MIT) and AnkurGel/insult-as-a-service.
 No code or text is copied from AnkurGel/insult-as-a-service, which carries no licence.

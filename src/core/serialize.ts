@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Alex Lane (modem7)
 import type { Insult } from './types.js';
 
 export function serializePool(pool: readonly Insult[]): string {

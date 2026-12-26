@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Alex Lane (modem7)
 import type { FailureType, PickResult } from './types.js';
 
 export function toJson(r: PickResult): { insult: string; type: FailureType; spicy: boolean } {

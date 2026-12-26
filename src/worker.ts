@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Alex Lane (modem7)
 import insults from '../data/insults.json' with { type: 'json' };
 import { createApp } from './app.js';
 import { workerRateLimit } from './cfratelimit.js';

@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2026 Alex Lane (modem7)
+
 # Smoke-test a deployed instance. Usage: scripts/smoke-live.sh https://insult-as-a-service.modem7.workers.dev
 # Retries the first request so a fresh custom domain has time to get DNS and a certificate.
 set -euo pipefail

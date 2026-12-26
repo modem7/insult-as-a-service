@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2026 Alex Lane (modem7)
+
 # Build the image, run it read-only, and check /healthz (and an insult if EXPECT_INSULTS=1).
 set -euo pipefail
 

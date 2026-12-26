@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Alex Lane (modem7)
 import type { FailureType, Insult, PickOptions, PickResult } from './types.js';
 
 /** 32-bit FNV-1a hash, returned as an unsigned integer. */
